@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сеть аптек Hippocrates в Молдове | Онлайн-аптека и AI-консультант</title>
+  <style>
+    :root {
+      --green-primary: #008a52;
+      --green-dark: #00683d;
+      --green-light: #e8f6ef;
+      --green-soft: #f4faf7;
+      --accent-coral: #e63946;
+      --text-main: #1d2939;
+      --text-muted: #526071;
+      --border-color: #dce7e1;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 12px rgba(0, 82, 48, 0.06);
+      --shadow-lg: 0 16px 40px rgba(0, 68, 40, 0.16);
+      --radius-md: 14px;
+      --radius-lg: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: #fbfdfc;
+      line-height: 1.55;
+    }
+
+    /* Top bar */
+    .topbar {
+      background: var(--green-dark);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.85rem;
+      padding: 8px 0;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topbar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--green-dark);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(0, 138, 82, 0.25);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.25rem;
+      letter-spacing: 0.4px;
+      color: var(--green-dark);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-primary);
+    }
+
+    .btn-primary {
+      background: var(--green-primary);
+      color: var(--white);
+      border: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--green-dark);
+      border: 1.5px solid var(--green-primary);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--green-light);
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #d7f3e5 0%, var(--green-soft) 55%, #ffffff 100%);
+      padding: 68px 0 60px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 2.65rem;
+      line-height: 1.16;
+      margin-bottom: 18px;
+      color: #10241b;
+    }
+
+    .hero h1 span {
+      color: var(--green-primary);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: var(--white);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--green-primary);
+    }
+
+    .stat-box span {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .promo-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .promo-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-card.highlight {
+      background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+      color: var(--white);
+      border: none;
+    }
+
+    .promo-tag {
+      display: inline-block;
+      background: var(--accent-coral);
+      color: var(--white);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .promo-card h3 {
+      font-size: 1.22rem;
+      margin-bottom: 6px;
+    }
+
+    .promo-card p {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      margin: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .section-head h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #10241b;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+    }
+
+    /* Categories Grid */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .cat-card {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--green-primary);
+    }
+
+    .cat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    .cat-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .cat-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Services & UDS */
+    .bg-soft {
+      background: var(--green-soft);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      color: var(--green-dark);
+    }
+
+    .service-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .ask-link {
+      background: none;
+      border: none;
+      color: var(--green-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+    }
+
+    .ask-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Branches */
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .branch-item {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .branch-item h4 {
+      color: var(--green-dark);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .branch-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f241b;
+      color: rgba(255, 255, 255, 0.82);
+      padding: 48px 0 32px;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+
+    footer h4 {
+      color: var(--white);
+      margin-bottom: 12px;
+      font-size: 1.02rem;
+    }
+
+    footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    footer a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ================= CHAT WIDGET ================= */
+    .chat-fab {
+      position: fixed;
+      right: 26px;
+      bottom: 26px;
+      z-index: 999;
+      background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 15px 22px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s;
+    }
+
+    .chat-fab:hover {
+      transform: scale(1.03);
+    }
+
+    .chat-fab-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #5ef3a8;
+      box-shadow: 0 0 0 4px rgba(94, 243, 168, 0.28);
+    }
+
+    .chat-window {
+      position: fixed;
+      right: 26px;
+      bottom: 92px;
+      width: 400px;
+      max-width: calc(100vw - 32px);
+      height: 580px;
+      max-height: calc(100vh - 120px);
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .chat-window.open {
+      display: flex;
+      animation: slideUp 0.22s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, var(--green-primary), var(--green-dark));
+      color: var(--white);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-header-info strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .chat-header-info span {
+      font-size: 0.78rem;
+      opacity: 0.88;
+    }
+
+    .chat-header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .chat-settings {
+      background: #f1f7f4;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+      display: none;
+      font-size: 0.8rem;
+    }
+
+    .chat-settings.visible {
+      display: block;
+    }
+
+    .chat-settings label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .chat-settings input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      background: #f8fbf9;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      line-height: 1.48;
+      word-wrap: break-word;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--white);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--green-primary);
+      color: var(--white);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.error {
+      align-self: flex-start;
+      background: #fff1f2;
+      color: #9f1239;
+      border: 1px solid #fecdd3;
+    }
+
+    .msg ul {
+      padding-left: 18px;
+      margin: 6px 0;
+    }
+
+    .msg p + p {
+      margin-top: 6px;
+    }
+
+    .quick-chips {
+      padding: 8px 14px;
+      background: #f8fbf9;
+      border-top: 1px solid #edf4f0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .quick-chips::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .quick-chips::-webkit-scrollbar-thumb {
+      background: #cde0d6;
+      border-radius: 4px;
+    }
+
+    .chip {
+      background: var(--green-light);
+      color: var(--green-dark);
+      border: 1px solid #cce8da;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .chip:hover {
+      background: #d3efe1;
+    }
+
+    .chat-input-area {
+      padding: 12px;
+      background: var(--white);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .chat-input-area input:focus {
+      border-color: var(--green-primary);
+    }
+
+    .send-btn {
+      background: var(--green-primary);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 0 18px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .send-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .send-btn:hover:not(:disabled) {
+      background: var(--green-dark);
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      padding: 4px 2px;
+    }
+
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      background: var(--green-primary);
+      border-radius: 50%;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.45; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2.05rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Contact Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>Служба заботы о клиентах (Пн–Пт 08:00–20:00): <a href="tel:+37322406406">(022) 406-406</a> • <a href="tel:+37369406406">+373 69 406 406</a></div>
+      <div>Онлайн-бронирование по всей Молдове • <a href="mailto:support@hippocrates.md">support@hippocrates.md</a></div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">+</div>
+        <div class="brand-text">
+          <strong>HIPPOCRATES</strong>
+          <span>Rețeaua de farmacii • С 2003 года</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#services">Услуги и UDS</a></li>
+        <li><a href="#branches">Адреса аптек</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+      <button class="btn-primary" onclick="openChatWithPrompt()">
+        💬 AI-Консультант
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-pill">🌿 Более 220 аптек по всей Республике Молдова</div>
+        <h1>Забота о здоровье <span>рядом с вами</span> каждый день</h1>
+        <p>
+          Бронируйте медикаменты, дерматокосметику и медицинскую технику онлайн с гарантированной скидкой, получайте компенсируемые препараты по eRețeta и копите до 8% кешбэка в UDS.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="openChatWithPrompt()">Задать вопрос фармацевту-боту</button>
+          <a href="#catalog" class="btn-outline">Смотреть разделы каталога</a>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <strong>220+</strong>
+            <span>филиалов в Кишинёве и регионах</span>
+          </div>
+          <div class="stat-box">
+            <strong>до -10%</strong>
+            <span>скидка при онлайн-резерве на сайте</span>
+          </div>
+          <div class="stat-box">
+            <strong>до 8%</strong>
+            <span>кешбэк бонусами UDS на покупки</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-stack">
+        <div class="promo-card highlight">
+          <span class="promo-tag">Выгода онлайн</span>
+          <h3>Скидка 5% на лекарства и 8% на косметику</h3>
+          <p>Оформите бронь на сайте и заберите готовый заказ без очереди в выбранной аптеке Hippocrates в течение 48–72 часов.</p>
+        </div>
+        <div class="promo-card">
+          <span class="promo-tag" style="background:#008a52;">Эксклюзивно</span>
+          <h3>Кешбэк UDS даже на рецепты eRețeta</h3>
+          <p>Получайте 30 приветственных баллов при регистрации, 50 баллов на день рождения и кешбэк до 8% на компенсируемые медикаменты.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Categories -->
+  <section id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <h2>Основные разделы каталога</h2>
+        <p>Сертифицированные препараты, собственный импорт европейских брендов (включая линейки Gerovital) и товары для всей семьи.</p>
+      </div>
+
+      <div class="categories-grid">
+        <div class="cat-card">
+          <div class="cat-icon">💊</div>
+          <h3>Медикаменты</h3>
+          <p>Средства от простуды и гриппа, кардиопрепараты, ЖКТ, противовирусные, антибиотики по рецепту, обезболивающие и хондропротекторы.</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon">👶</div>
+          <h3>Мама и малыш</h3>
+          <p>Детские смеси, пюре и каши, подгузники, бутылочки, аспираторы, небулайзеры и уходовые товары для будущих и кормящих мам.</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon">✨</div>
+          <h3>Косметика и гигиена</h3>
+          <p>Дерматокосметика, эксклюзивные линейки Gerovital Derma+ и Kids, SPF-защита, лечебные шампуни и уход за полостью рта.</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon">🍊</div>
+          <h3>Витамины и добавки</h3>
+          <p>Комплексы по возрастам (0–2, 2–10, 10–18 лет и взрослые), Омега-3, пробиотики, фиточаи, минеральная вода и энтеральное питание.</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon">🩺</div>
+          <h3>Медицинская техника</h3>
+          <p>Тонометры, глюкометры, пульсоксиметры, ингаляторы, ортопедические изделия и товары для домашнего ухода за пациентами.</p>
+        </div>
+        <div class="cat-card">
+          <div class="cat-icon">🩹</div>
+          <h3>Аптечка и гигиена</h3>
+          <p>Перевязочные материалы, пластыри, антисептики, диагностические экспресс-тесты, репелленты и средства первой помощи.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Loyalty -->
+  <section id="services" class="bg-soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>Сервисы и привилегии для клиентов</h2>
+        <p>Нажмите на любой вопрос ниже, чтобы протестировать вашего RAG чат-бота на базе знаний Hippocrates.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div>
+            <h3>📄 Компенсируемые лекарства (eRețeta)</h3>
+            <p>Предъявите фармацевту удостоверение личности (buletin de identitate) для получения препаратов с полной или частичной государственной компенсацией.</p>
+          </div>
+          <button class="ask-link" onclick="openChatWithPrompt('Как получить компенсируемые лекарства по электронному рецепту eRețeta?')">Спросить бота про eRețeta →</button>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <h3>🔬 3D-диагностика кожи и волос</h3>
+            <p>Аппаратный анализ состояния кожи лица и кожи головы в специализированных аптеках Кишинёва и Бельц с персональным подбором дерматокосметики.</p>
+          </div>
+          <button class="ask-link" onclick="openChatWithPrompt('Расскажи про услугу 3D-диагностики кожи и волос в аптеках Hippocrates')">Узнать про 3D-диагностику →</button>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <h3>🎁 Бонусная программа UDS</h3>
+            <p>Три статуса лояльности (5%, 7% и 8%), оплата баллами до 10% стоимости нелекарственных товаров и приветственные баллы сразу после установки приложения.</p>
+          </div>
+          <button class="ask-link" onclick="openChatWithPrompt('Какие условия программы лояльности UDS и сколько баллов дают при регистрации?')">Узнать условия UDS →</button>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <h3>🛍️ Правила онлайн-резерва и оплаты</h3>
+            <p>Узнайте, почему медикаменты оплачиваются при получении в аптеке, сколько хранится заказ и может ли забрать бронь родственник.</p>
+          </div>
+          <button class="ask-link" onclick="openChatWithPrompt('Как работает онлайн-бронирование на сайте, оплата и сколько хранится заказ?')">Проверить правила заказа →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Branches -->
+  <section id="branches">
+    <div class="container">
+      <div class="section-head">
+        <h2>Филиалы Hippocrates рядом с вами</h2>
+        <p>Примеры аптек сети в районах Кишинёва и регионах Молдовы (всего работает более 220 филиалов, включая круглосуточные дежурные аптеки).</p>
+      </div>
+
+      <div class="branches-grid">
+        <div class="branch-item">
+          <h4>📍 Центр • бул. Штефан чел Маре, 132</h4>
+          <p>График: ежедневно / дежурный режим</p>
+          <p>Услуги: eRețeta, выдача онлайн-брони, UDS</p>
+        </div>
+        <div class="branch-item">
+          <h4>📍 Ботаника • бул. Дачия, 20 / ул. Зелинского</h4>
+          <p>График: 08:00 – 22:00</p>
+          <p>Услуги: дерматокосметика, медтехника, eRețeta</p>
+        </div>
+        <div class="branch-item">
+          <h4>📍 Рышкановка • Московский проспект / Каля Орхеюлуй</h4>
+          <p>Центральный офис: ул. Каля Орхеюлуй, 103/3</p>
+          <p>Услуги: широкий ассортимент, самовывоз заказов</p>
+        </div>
+        <div class="branch-item">
+          <h4>📍 Бельцы, Кагул, Оргеев, Унгены, Комрат</h4>
+          <p>Региональная сеть по всей Республике Молдова</p>
+          <p>Справка о наличии: (022) 406-406</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Сеть аптек Hippocrates</h4>
+          <p>Более 20 лет заботы о здоровье, профилактике и доступности сертифицированных фармацевтических препаратов в Республике Молдова.</p>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <ul>
+            <li>Телефон: <a href="tel:+37322406406">(022) 406-406</a></li>
+            <li>Мобильный: <a href="tel:+37369406406">+373 69 406 406</a></li>
+            <li>Email: <a href="mailto:support@hippocrates.md">support@hippocrates.md</a></li>
+            <li>Офис: мун. Кишинёв, ул. Каля Орхеюлуй, 103/3</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Покупателям</h4>
+          <ul>
+            <li><a href="#catalog">Каталог товаров</a></li>
+            <li><a href="#services">Программа лояльности UDS</a></li>
+            <li><a href="#services">Электронный рецепт eRețeta</a></li>
+            <li><a href="javascript:void(0)" onclick="openChatWithPrompt('Какие вакансии открыты в сети аптек Hippocrates?')">Карьера в Hippocrates</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Hippocrates Demo Portal • Учебный RAG-проект</span>
+        <span>Виртуальный ассистент носит справочный характер и не заменяет консультацию врача.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Chat Button -->
+  <button class="chat-fab" id="chatFab" onclick="toggleChat()">
+    <span class="chat-fab-dot"></span>
+    <span>Помощник Hippocrates</span>
+  </button>
+
+  <!-- Chat Widget Window -->
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <strong>Ассистент Hippocrates</strong>
+        <span>Онлайн • База знаний RAG (Ollama + pgvector)</span>
+      </div>
+      <div class="chat-header-actions">
+        <button class="icon-btn" title="Настройки API" onclick="toggleSettings()">⚙️</button>
+        <button class="icon-btn" title="Очистить историю" onclick="resetChat()">🗑️</button>
+        <button class="icon-btn" title="Свернуть" onclick="toggleChat()">✕</button>
+      </div>
+    </div>
+
+    <div class="chat-settings" id="chatSettings">
+      <label for="apiUrlInput">URL эндпоинта FastAPI:</label>
+      <input type="text" id="apiUrlInput" value="http://127.0.0.1:8000/hippocrates_data/answer" />
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">
+        Здравствуйте! 👋 Я виртуальный помощник сети аптек <strong>Hippocrates</strong>.<br><br>
+        Подскажу условия онлайн-скидок, кешбэка UDS, получения лекарств по eRețeta, адреса аптек и разделы каталога. Чем могу помочь?
+      </div>
+    </div>
+
+    <div class="quick-chips">
+      <button class="chip" onclick="sendQuickPrompt('Какой кешбэк даёт UDS?')">Кешбэк UDS</button>
+      <button class="chip" onclick="sendQuickPrompt('Какие скидки при заказе онлайн?')">Скидки онлайн</button>
+      <button class="chip" onclick="sendQuickPrompt('Как получить лекарства по eRețeta?')">Рецепт eRețeta</button>
+      <button class="chip" onclick="sendQuickPrompt('Подлежат ли возврату лекарства?')">Возврат товара</button>
+      <button class="chip" onclick="sendQuickPrompt('Подскажи телефон и график поддержки')">Контакты</button>
+    </div>
+
+    <form class="chat-input-area" onsubmit="handleChatSubmit(event)">
+      <input
+        type="text"
+        id="chatInput"
+        placeholder="Напишите ваш вопрос..."
+        autocomplete="off"
+      />
+      <button type="submit" class="send-btn" id="sendBtn">Отправить</button>
+    </form>
+  </div>
+
+  <script>
+    // Хранит строго чередующиеся реплики [user1, assistant1, user2, assistant2, ...]
+    // для корректной работы POST /hippocrates_data/answer на бэкенде
+    let conversationHistory = [];
+    let isWaitingResponse = false;
+
+    const chatWindow = document.getElementById("chatWindow");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatInput = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const chatSettings = document.getElementById("chatSettings");
+    const apiUrlInput = document.getElementById("apiUrlInput");
+
+    function toggleChat() {
+      chatWindow.classList.toggle("open");
+      if (chatWindow.classList.contains("open")) {
+        chatInput.focus();
+      }
+    }
+
+    function toggleSettings() {
+      chatSettings.classList.toggle("visible");
+    }
+
+    function openChatWithPrompt(promptText) {
+      if (!chatWindow.classList.contains("open")) {
+        chatWindow.classList.add("open");
+      }
+      if (promptText) {
+        sendQuickPrompt(promptText);
+      } else {
+        chatInput.focus();
+      }
+    }
+
+    function sendQuickPrompt(text) {
+      if (isWaitingResponse) return;
+      chatInput.value = text;
+      sendMessage(text);
+    }
+
+    function resetChat() {
+      conversationHistory = [];
+      chatMessages.innerHTML = `
+        <div class="msg bot">
+          История диалога очищена. Задайте любой вопрос об услугах, ассортименте или аптеках <strong>Hippocrates</strong>!
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function formatBotMarkdown(rawText) {
+      let safe = escapeHtml(rawText.trim());
+      // Жирный текст **...**
+      safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      // Маркированные списки
+      const lines = safe.split("\n");
+      let inList = false;
+      const htmlLines = [];
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (/^[-*]\s+/.test(trimmed)) {
+          if (!inList) {
+            htmlLines.push("<ul>");
+            inList = true;
+          }
+          htmlLines.push("<li>" + trimmed.replace(/^[-*]\s+/, "") + "</li>");
+        } else {
+          if (inList) {
+            htmlLines.push("</ul>");
+            inList = false;
+          }
+          if (trimmed.length > 0) {
+            htmlLines.push("<p>" + trimmed + "</p>");
+          }
+        }
+      }
+      if (inList) htmlLines.push("</ul>");
+      return htmlLines.join("");
+    }
+
+    function appendMessage(content, type = "bot", isHtml = false) {
+      const div = document.createElement("div");
+      div.className = `msg ${type}`;
+      if (isHtml) {
+        div.innerHTML = content;
+      } else {
+        div.textContent = content;
+      }
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    }
+
+    function showTypingIndicator() {
+      const div = document.createElement("div");
+      div.className = "msg bot";
+      div.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    }
+
+    function handleChatSubmit(event) {
+      event.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text || isWaitingResponse) return;
+      sendMessage(text);
+    }
+
+    async function sendMessage(question) {
+      isWaitingResponse = true;
+      sendBtn.disabled = true;
+      chatInput.value = "";
+
+      appendMessage(question, "user", false);
+      const typingNode = showTypingIndicator();
+
+      const payload = [...conversationHistory, question];
+      const endpoint = apiUrlInput.value.trim();
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          let errDetail = `HTTP ${response.status}`;
+          try {
+            const errJson = await response.json();
+            if (errJson.detail) errDetail = errJson.detail;
+          } catch (_) {}
+          throw new Error(errDetail);
+        }
+
+        const data = await response.json();
+        const answerText = data.answer || "Пустой ответ от сервера.";
+
+        typingNode.remove();
+        appendMessage(formatBotMarkdown(answerText), "bot", true);
+
+        // Сохраняем пару (user, assistant), чтобы роли не сбивались
+        conversationHistory.push(question, answerText);
+      } catch (err) {
+        typingNode.remove();
+        appendMessage(
+          `Не удалось получить ответ от API (${escapeHtml(err.message)}). Проверьте, что запущен uvicorn на порту 8000 и включён CORSMiddleware.`,
+          "error",
+          true
+        );
+      } finally {
+        isWaitingResponse = false;
+        sendBtn.disabled = false;
+        chatInput.focus();
+      }
+    }
+  </script>
+</body>
+</html>
